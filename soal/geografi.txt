@@ -1,0 +1,4 @@
+# Format: pertanyaan|jawaban
+What is the capital city of Japan?|Tokyo
+Which is the largest ocean on Earth?|Pacific
+On which continent is Egypt located?|Africa
