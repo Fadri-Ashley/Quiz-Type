@@ -1,0 +1,29 @@
+# Hasil kompilasi Java
+*.class
+*.jar
+out/
+bin/
+target/
+build/
+
+# Hasil kuis (dibuat otomatis oleh aplikasi)
+/hasil_*.txt
+
+# Log dan crash JVM
+*.log
+hs_err_pid*
+replay_pid*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+nbproject/private/
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
