@@ -7,7 +7,7 @@ target/
 build/
 
 # Hasil kuis (dibuat otomatis oleh aplikasi)
-/hasil_*.txt
+hasil/
 
 # Log dan crash JVM
 *.log

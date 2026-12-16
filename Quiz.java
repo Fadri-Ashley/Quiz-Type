@@ -11,7 +11,8 @@ public class Quiz {
 
     private static final Path FOLDER_SOAL = Path.of("soal");
 
-    record Soal(String pertanyaan, String jawaban) {}
+    record Soal(String pertanyaan, String jawaban) {
+    }
 
     public static void main(String[] args) throws IOException {
         List<Path> daftarFile = cariFileSoal();
@@ -23,7 +24,8 @@ public class Quiz {
 
         Scanner input = new Scanner(System.in);
         Path file = pilihFile(input, daftarFile);
-        if (file == null) return;
+        if (file == null)
+            return;
 
         List<Soal> daftarSoal;
         try {
@@ -57,10 +59,12 @@ public class Quiz {
         }
         while (true) {
             System.out.print("Nomor pilihan: ");
-            if (!input.hasNextLine()) return null;
+            if (!input.hasNextLine())
+                return null;
             try {
                 int n = Integer.parseInt(input.nextLine().trim());
-                if (n >= 1 && n <= daftarFile.size()) return daftarFile.get(n - 1);
+                if (n >= 1 && n <= daftarFile.size())
+                    return daftarFile.get(n - 1);
             } catch (NumberFormatException e) {
                 // bukan angka, minta ulang
             }
@@ -75,7 +79,8 @@ public class Quiz {
 
         for (int i = 0; i < baris.size(); i++) {
             String b = baris.get(i).replace("\uFEFF", "").trim(); // Notepad kadang menambah BOM
-            if (b.isEmpty() || b.startsWith("#")) continue;
+            if (b.isEmpty() || b.startsWith("#"))
+                continue;
 
             String[] bagian = b.split("\\|", 2);
             if (bagian.length < 2 || bagian[0].isBlank() || bagian[1].isBlank()) {
@@ -102,7 +107,8 @@ public class Quiz {
         System.out.println("\n=== Ringkasan ===\n" + ringkasan);
 
         String nama = file.getFileName().toString().replaceFirst("\\.[^.]+$", "");
-        Path hasil = Path.of("hasil_" + nama + ".txt");
+        Path folder = Files.createDirectories(Path.of("hasil"));
+        Path hasil = folder.resolve("hasil_" + nama + ".txt");
         Files.writeString(hasil, ringkasan.toString());
         System.out.println("Hasil disimpan di '" + hasil + "'.");
     }
